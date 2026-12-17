@@ -524,6 +524,10 @@ function boot(d){
   const b=document.querySelector("#ex [aria-pressed=true]");if(b)$("ex").scrollLeft=b.offsetLeft-$("ex").offsetLeft-16;
   document.fonts?.ready.then(place);
 }
+const APP_VERSION="4";
+if(location.protocol==="https:"&&location.hostname.endsWith("github.io")){
+  fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/APP_VERSION="(\d+)"/);if(m&&m[1]!==APP_VERSION){let k="pvt-reloaded-"+m[1];try{if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.replace(location.pathname+"?v="+m[1]+location.hash)}}catch(e){}}}).catch(()=>{});
+}
 window.claude?.hot?.snapshot?.(()=>JSON.parse(JSON.stringify(S)));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
