@@ -4,28 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Peripheral vision trainer</title>
-<meta name="claude:search" content="A peripheral vision and speed reading trainer with nine exercises, from single letters on either side of a centre letter to full sentences read in one glance. You keep your eyes on the centre while letters, words, phrases or sentences flash, set the pace in words per minute or by flash time, and can be quizzed on what you saw. Words move further from the centre as you improve. Works on phones, similar to eye-span drills and RSVP speed reading apps.">
+<meta name="claude:search" content="A step-by-step peripheral vision and speed reading trainer. You keep your eyes on a centre point while letters, words and then whole sentences of 3 to 8 words flash around it, answer what you saw, and move up a step when ready. Speed can be set by flash time or words per minute, and words move further out as you improve. Simple on phones, tablets and laptops, similar to eye-span and RSVP speed reading drills.">
+<meta name="description" content="Train your eyes to read more words at a glance. 10 simple steps, free, no sign-up.">
+<meta property="og:title" content="Peripheral vision trainer">
+<meta property="og:description" content="Train your eyes to read more words at a glance. 10 simple steps, free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tinytools-hub.github.io/peripheral-trainer/">
+<meta property="og:image" content="https://tinytools-hub.github.io/peripheral-trainer/preview.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d33322">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fbf9f4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23d33322'/%3E%3Crect x='6' y='29' width='12' height='6' rx='3' fill='%2314161d'/%3E%3Crect x='46' y='29' width='12' height='6' rx='3' fill='%2314161d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3efe6,#0b1224);--panel:light-dark(#ffffff,#121b33);--ink:light-dark(#14161d,#eef1f8);--mute:light-dark(#5b5f6b,#9aa3b8);--stage:light-dark(#fbf9f4,#060b18);--line:light-dark(#ddd6c8,#26304b);--acc:#e8402f;--ok:#1d9a5b;--bad:#d23a2a}
+:root{color-scheme:light dark;--bg:light-dark(#f3efe6,#0b1224);--panel:light-dark(#ffffff,#121b33);--ink:light-dark(#14161d,#eef1f8);--mute:light-dark(#5b5f6b,#9aa3b8);--stage:light-dark(#fbf9f4,#060b18);--line:light-dark(#ddd6c8,#26304b);--acc:#d33322;--ok:#157a47;--edge:light-dark(#9a9180,#56648a);--bad:#d23a2a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;height:100dvh;-webkit-tap-highlight-color:transparent}
 header{display:flex;align-items:center;gap:8px;padding:8px 16px;padding-top:max(8px,env(safe-area-inset-top))}
-h1{font-size:20px;line-height:1.05;margin:0;flex:1}
-button{font:inherit;color:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:var(--panel);min-height:44px;padding:0 14px}
+h1{font-size:clamp(17px,4.6vw,22px);line-height:1.05;margin:0;flex:1}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:12px;border:2px solid var(--edge);background:var(--panel);min-height:44px;padding:0 14px}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #stage{position:relative;flex:1;background:var(--stage);color:var(--ink);overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;border-block:1px solid var(--line);--fs:clamp(22px,6vw,34px)}
-#guide{position:absolute;left:50%;top:18%;bottom:18%;width:0;border-left:2px solid color-mix(in srgb,var(--acc) 35%,transparent);display:none}
+#guide{position:absolute;left:50%;top:18%;bottom:18%;width:0;border-left:2px solid color-mix(in srgb,var(--acc) 60%,transparent);display:none}
 .lined #guide{display:block}
-#dot{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 22%,transparent)}
+#dot{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px var(--stage),0 0 0 7px color-mix(in srgb,var(--acc) 35%,transparent)}
 #dot.off{visibility:hidden}
 .w{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:var(--fs);font-weight:700;white-space:nowrap;opacity:0;line-height:1.1}
-.w.on{opacity:1}.w.ghost{opacity:.16}
+.w.on{opacity:1}.w.ghost{opacity:.3}
 #wc.fix{color:var(--acc)}
-#hud{position:absolute;left:12px;top:8px;font-size:14px;color:var(--mute);display:flex;gap:4px 14px;flex-wrap:wrap;max-width:calc(100% - 100px)}
+#hud{position:absolute;left:12px;top:8px;font-size:15px;color:var(--mute);display:flex;gap:4px 14px;flex-wrap:wrap;max-width:calc(100% - 120px)}
 #hud b{color:var(--ink)}
 
 #msg{position:absolute;left:0;right:0;top:calc(50% + 40px);text-align:center;color:var(--mute);font-size:15px;padding:0 16px}
@@ -33,7 +43,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 #toast.show{opacity:1}
 #quiz{position:absolute;left:0;right:0;bottom:0;padding:10px 10px max(10px,env(safe-area-inset-bottom));display:none;gap:10px;background:color-mix(in srgb,var(--stage) 92%,transparent);max-height:100%;overflow-y:auto}
 #quiz.open{display:grid}
-#quiz h2{font-size:13px;color:var(--mute);margin:0 0 4px;font-weight:400}
+#quiz h2{font-size:16px;color:var(--ink);margin:0 0 6px;font-weight:700;line-height:1.25}
 #quiz .opts{display:grid;gap:6px}
 #quiz button{font-weight:700;font-size:16px;padding:6px;line-height:1.2}
 #quiz button.sel{border-color:var(--ink);border-width:2px}
@@ -54,12 +64,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 label{display:block;font-size:14px;color:var(--mute)}
 label span{float:right;color:var(--ink);font-weight:700}
 input[type=range]{width:100%;height:40px;accent-color:var(--acc);margin:0}
-select,textarea{width:100%;min-height:44px;font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin-top:4px}
+select,textarea{width:100%;min-height:44px;font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:2px solid var(--edge);border-radius:12px;padding:6px 10px;margin-top:4px}
 textarea{min-height:110px;resize:vertical}
 .check{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-size:15px}
-.check input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.check input{width:26px;height:26px;accent-color:var(--acc);flex:none}
 details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:15px}
-.note{font-size:13px;color:var(--mute);margin:0}
+.note{font-size:14px;color:var(--mute);margin:0}
 .hide{display:none!important}
 #go{margin:8px 16px 12px;background:var(--acc);color:#fff;border:0;font-weight:700;font-size:18px;min-height:52px}
 body.running header,body.running #panel{display:none}
@@ -81,9 +91,9 @@ body.running #stage{grid-row:1}
 @media(orientation:landscape) and (max-height:520px) and (min-width:600px){body{grid-template-columns:minmax(0,1fr) 300px}#panel{max-height:none}#ex button{flex:1 1 120px;min-width:0}}
 #runbar{position:absolute;right:10px;top:8px;display:none;gap:8px}
 body.running #runbar{display:flex}
-#live{position:absolute;left:0;right:0;bottom:0;display:none;justify-content:center;flex-wrap:wrap;gap:8px;padding:8px 10px max(10px,env(safe-area-inset-bottom));opacity:.85}
-body.running #live{display:flex}
-#live button{min-width:76px;font-size:15px}
+#live{position:absolute;left:0;right:0;bottom:0;display:none;justify-content:center;flex-wrap:wrap;gap:12px;padding:8px 10px max(12px,env(safe-area-inset-bottom))}
+body.running #live{display:flex}body.quizzing #live{visibility:hidden}
+#live button{min-width:84px;min-height:52px;font-size:16px}#b-pause{font-weight:700}#stop{min-width:96px;min-height:52px;font-weight:700;background:var(--acc);color:#fff;border-color:var(--acc)}#stage .qslow{grid-column:1/-1;justify-self:center;font-size:15px;min-height:44px;font-weight:400}
 #quiz{z-index:2}
 #rot,#count{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;background:var(--stage);font-size:20px;font-weight:700;z-index:3}
 #count{font-size:72px;color:var(--acc);background:transparent;pointer-events:none}
@@ -93,67 +103,108 @@ body.is-paused #paused{display:block}
 #stage.th-light{color-scheme:light}#stage.th-dark{color-scheme:dark}#stage.th-black{color-scheme:dark;--stage:#000}
 #stage.nohud #hud{display:none}
 #tips ul{margin:0 0 8px;padding-left:20px;font-size:15px}
+.lbl{font-size:14px;color:var(--mute);margin-bottom:6px}
+label b{color:var(--ink);font-weight:700;font-size:15px}
+#ex button{display:flex;flex-direction:column;justify-content:center;min-height:52px}
+#ex button small{order:-1}
+#cur{display:flex;align-items:center;gap:8px}
+#cur button.arrow{flex:none;width:52px;min-height:56px;font-size:22px;padding:0}
+#cur .name{flex:1;text-align:center;line-height:1.2}
+#cur .name small{display:block;color:var(--mute);font-size:14px}
+#cur .name b{font-size:19px}
+#allsteps summary{font-size:15px;min-height:40px;color:var(--ink);text-decoration:underline}
+#ex{flex-wrap:wrap;overflow:visible;padding-top:6px}
+#ex button{flex:1 1 140px;min-width:0}
+.trust{font-size:14px;color:var(--mute);margin:0;text-align:center}
+#streak{font-size:15px;margin:0}
+.card{display:flex;flex-direction:column}
+.card .scroll-in{overflow-y:auto;min-height:0}
+.card #how-ok{flex:none;margin-top:10px}
+.card .lead{color:var(--ink);font-size:17px;margin-bottom:6px}
+.sub{display:grid;gap:12px;padding:4px 0 12px}
+#more summary{font-weight:700;color:var(--ink);border-top:1px solid var(--line)}
+button.primary{background:var(--acc);color:#fff;border:0;font-weight:700}
+button.link{border:0;background:none;color:var(--ink);text-decoration:underline;padding:0 4px}
+.qhint{grid-column:1/-1;margin:0;text-align:center;font-size:16px;color:var(--ink)}
+#done,#howto{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:16px;background:color-mix(in srgb,var(--stage) 80%,transparent);z-index:4}
+#done.show,#howto.show{display:flex}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;max-width:440px;width:100%;max-height:100%;overflow-y:auto;box-shadow:0 10px 40px rgba(0,0,0,.18);text-align:center}
+.card h2{margin:0 0 6px;font-size:26px;line-height:1.1}
+.card p{margin:0 0 14px;color:var(--mute)}
+.card ol{text-align:left;padding-left:22px;margin:8px 0 12px}
+.card li{margin-bottom:6px}
+.card .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.card .row button{flex:1 1 150px}
+#how-ok{width:100%;min-height:48px;font-size:17px}
+@media(max-height:520px){#quiz .opts.short{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}#quiz button{min-height:42px}#quiz h2{font-size:15px;margin-bottom:4px}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
 <body>
 <header>
   <h1>Peripheral vision trainer</h1>
+  <button id="help" type="button" aria-label="How it works">Help</button>
   <button id="fs" type="button">Full screen</button>
 </header>
 <main id="stage">
   <div id="guide"></div>
-  <div id="hud"><div id="hdw">Distance <b id="hd"></b></div><div>Pace <b id="hp"></b></div><div id="hsw">Read <b id="hs">0 / 0</b></div><div>Time <b id="ht">0:00</b></div></div>
-  <div id="runbar"><button id="fs2" type="button">Full screen</button><button id="stop" type="button">Stop</button></div>
-  <div id="paused">Paused</div>
-  <div id="live"><button id="b-closer" type="button">Closer</button><button id="b-further" type="button">Further</button><button id="b-slower" type="button">Slower</button><button id="b-faster" type="button">Faster</button><button id="b-pause" type="button">Pause</button></div>
-  <div id="rot">Turn your phone sideways for more room.<br>Practice starts when it's in landscape.</div>
-  <div id="count"></div>
+  <div id="hud"><div id="hdw">Distance <b id="hd"></b></div><div>Speed <b id="hp"></b></div><div id="hsw">Correct <b id="hs">0 / 0</b></div><div>Time <b id="ht">0:00</b></div></div>
+  <div id="runbar"><button id="fs2" type="button" class="hide">Full screen</button><button id="stop" type="button">Stop</button></div>
   <div class="w ghost" id="wl"></div>
   <div class="w ghost" id="wr"></div>
   <div class="w ghost" id="wc"></div>
   <div id="dot"></div>
   <div id="toast"></div>
   <div id="msg"></div>
+  <div id="paused">Paused</div>
+  <div id="live"><button id="b-closer" type="button">Closer</button><button id="b-further" type="button">Further</button><button id="b-slower" type="button">Slower</button><button id="b-faster" type="button">Faster</button><button id="b-pause" type="button">Pause</button></div>
   <div id="quiz"></div>
+  <div id="rot"></div>
+  <div id="count"></div>
+  <div id="done" role="dialog" aria-labelledby="done-h"><div class="card"><h2 id="done-h"></h2><p id="done-p"></p><div class="row"><button type="button" id="d-again">Practise again</button><button type="button" id="d-next" class="primary"></button></div><button type="button" id="d-close">Change step or settings</button></div></div>
+  <div id="howto" role="dialog" aria-labelledby="how-h"><div class="card"><div class="scroll-in"><h2 id="how-h">See more in one glance</h2>
+    <p class="lead">A few minutes a day trains your eyes to take in more words at once, so you read faster and tire less.</p>
+    <ol><li>Press Start. Keep your eyes on the red dot in the middle the whole time.</li><li>Letters or words flash quickly on the sides. It is meant to be quick. Try to read them without moving your eyes.</li><li>Tap what you saw. Get it right and the words slowly move further out. Miss and they come closer.</li><li>When a step feels easy, go to the next one with the › arrow.</li></ol>
+    <p class="note">Hold the screen about an arm's length away. Practise 5 to 10 minutes a day and rest your eyes in between. During practice, Closer, Further, Slower and Faster adjust things without stopping.</p></div>
+    <button type="button" id="how-ok" class="primary">Got it, let's start</button></div></div>
 </main>
 <section id="panel">
   <div id="set">
-    <div id="ex" role="group" aria-label="Exercise"></div>
+    <div>
+      <div id="cur"><button type="button" class="arrow" id="prev" aria-label="Previous step">‹</button><div class="name"><small id="cur-n"></small><b id="cur-name"></b></div><button type="button" class="arrow" id="next" aria-label="Next step">›</button></div>
+      <details id="allsteps"><summary>See all steps</summary><div id="ex" role="group" aria-label="Practice step"></div></details>
+    </div>
     <p id="desc"></p>
-    <div>
-      <label>Set the pace by</label>
-      <div class="seg" role="group" aria-label="Pace"><button type="button" id="pm-flash">Flash time</button><button type="button" id="pm-wpm">Words per minute</button></div>
-    </div>
-    <div class="grid">
-      <label for="wpm" id="l-wpm">Reading speed <span id="vwpm"></span><input type="range" id="wpm" min="60" max="1500" step="20"></label>
-      <label for="flash" id="l-flash">Show each item for <span id="vflash"></span><input type="range" id="flash" min="50" max="2000" step="25"></label>
-      <label for="gap" id="l-gap">Pause between items <span id="vgap"></span><input type="range" id="gap" min="0" max="3000" step="100"></label>
-      <label for="dist" id="l-dist">Distance from centre <span id="vdist"></span><input type="range" id="dist" min="0" max="100" step="5"></label>
-      <label for="size">Text size<select id="size"><option value="s">Small</option><option value="m">Medium</option><option value="l">Large</option></select></label>
-      <label for="len">Session length<select id="len"><option value="60">1 minute</option><option value="120">2 minutes</option><option value="300">5 minutes</option><option value="600">10 minutes</option><option value="0">Until I stop</option></select></label>
-    </div>
-    <div>
-      <label class="check" for="quiz-on" id="l-quiz"><input type="checkbox" id="quiz-on"> Ask me what I saw after each flash</label>
-      <label class="check" for="auto" id="l-auto"><input type="checkbox" id="auto"> Move words outward as I improve</label>
-    </div>
-    <p class="note" id="pnote"></p>
-    <details id="comfort" open><summary>Screen and comfort</summary>
-      <div class="grid">
-        <label for="orient">Screen direction while practising<select id="orient"><option value="any">Any way I hold it</option><option value="landscape">Landscape (sideways)</option><option value="portrait">Portrait (upright)</option></select></label>
-        <label for="theme">Practice area colour<select id="theme"><option value="auto">Match my device</option><option value="light">Light</option><option value="dark">Dark</option><option value="black">Black (easy on the eyes at night)</option></select></label>
+    <p id="streak" class="hide"></p>
+    <label for="speed" id="l-speed"><b id="speed-t">How long words stay</b> <span id="vspeed"></span><input type="range" id="speed"></label>
+    <label for="dist" id="l-dist"><b>How far from the centre</b> <span id="vdist"></span><input type="range" id="dist" min="0" max="100" step="5"></label>
+    <details id="more"><summary>More settings</summary>
+      <div class="sub">
+        <div>
+          <div class="lbl">Set the speed by</div>
+          <div class="seg" role="group" aria-label="Speed type"><button type="button" id="pm-flash">Flash time</button><button type="button" id="pm-wpm">Words per minute</button></div>
+        </div>
+        <p class="note" id="pnote"></p>
+        <div class="grid">
+          <label for="gap" id="l-gap">Pause between flashes <span id="vgap"></span><input type="range" id="gap" min="0" max="3000" step="100"></label>
+          <label for="size">Text size<select id="size"><option value="s">Small</option><option value="m">Medium</option><option value="l">Large</option></select></label>
+          <label for="len">Session length<select id="len"><option value="60">1 minute</option><option value="120">2 minutes</option><option value="300">5 minutes</option><option value="600">10 minutes</option><option value="0">Until I stop</option></select></label>
+          <label for="orient">Screen direction<select id="orient"><option value="any">Any way I hold it</option><option value="landscape">Landscape (sideways)</option><option value="portrait">Portrait (upright)</option></select></label>
+          <label for="theme">Practice area colour<select id="theme"><option value="auto">Match my device</option><option value="light">Light</option><option value="dark">Dark</option><option value="black">Black (easy on the eyes at night)</option></select></label>
+        </div>
+        <div>
+          <label class="check" for="quiz-on" id="l-quiz"><input type="checkbox" id="quiz-on"> Ask me what I saw after each flash</label>
+          <label class="check" for="auto"><input type="checkbox" id="auto"> Move words outward as I improve</label>
+          <label class="check" for="fsauto"><input type="checkbox" id="fsauto"> Go full screen when I press Start</label>
+          <label class="check" for="countdown"><input type="checkbox" id="countdown"> Count down 3, 2, 1 before starting</label>
+          <label class="check" for="hudon"><input type="checkbox" id="hudon"> Show timer and score while practising</label>
+        </div>
+        <label for="custom">Your own words or sentences (one per line). With 4 or more lines, every step uses them instead of the built-in list.<textarea id="custom" placeholder="Ocean&#10;Lantern&#10;Morning walk&#10;We read every day."></textarea></label>
+        <button type="button" id="reset" class="link">Reset settings and progress</button>
+        <p class="note">On a keyboard: Space starts and stops, P pauses, arrow keys move words closer or further, + and − change the speed. Each step has its own link, so you can share one directly.</p>
       </div>
-      <label class="check" for="fsauto"><input type="checkbox" id="fsauto"> Go full screen when I press Start</label>
-      <label class="check" for="countdown"><input type="checkbox" id="countdown"> Count down 3, 2, 1 before starting</label>
-      <label class="check" for="hudon"><input type="checkbox" id="hudon"> Show timer and score while practising</label>
     </details>
-    <details id="tips"><summary>How to practise</summary>
-      <ul><li>Hold your phone or sit about an arm's length from the screen.</li><li>Keep your eyes on the centre the whole time. Let the side words come to you.</li><li>Start close to the centre. Move outward only when reading feels easy.</li><li>Practise 5 to 10 minutes a day, and blink and rest your eyes between sessions.</li><li>During practice, use Closer, Further, Slower and Faster to adjust without stopping.</li></ul>
-    </details>
-    <details id="own"><summary>Use my own words or sentences</summary>
-      <label for="custom">One item per line. When this list has 4 or more lines, the current exercise uses it instead of the built-in list.<textarea id="custom" placeholder="Ocean&#10;Lantern&#10;Morning walk&#10;We read every day."></textarea></label>
-    </details>
-    <p class="note">On a keyboard: Space starts and stops, P pauses, arrow keys change the distance. Each exercise has its own link, so you can share one directly.</p>
+    <p class="trust">Free to use. No sign-up. Your progress stays on this device.</p>
   </div>
   <button id="go" type="button">Start</button>
 </section>
@@ -164,52 +215,72 @@ const ri=n=>Math.floor(Math.random()*n),one=a=>a[ri(a.length)];
 const LET="ABCDEFGHJKLMNPQRSTUVWXYZ".split("");
 const NOUNS="anchor apple arrow autumn badge basket beach bicycle blanket bottle bridge bucket butter button cabin camera candle canyon carpet castle cereal chair chimney circle cloud coffee comet compass cookie cotton crayon desert dinner doctor dolphin dragon drawer engine falcon feather fence finger forest fountain garden glove guitar hammer harbor helmet honey island jacket jungle kettle kitten ladder lantern lemon library lizard magnet market meadow mirror monkey morning needle notebook ocean orange orchard paddle palace parrot pencil pepper pillow planet pocket puzzle rabbit rainbow ribbon river rocket saddle sailor shadow silver soccer spider spoon statue sunset table teacher thunder ticket tiger tomato tower train tunnel turtle valley violin wagon wallet window winter wizard yogurt zebra".split(" ");
 const ADJ="bright calm clever cold cosy dusty early fresh gentle golden happy hidden humble lively lucky misty narrow noisy quiet rapid rocky rosy rusty shiny silent simple sleepy smooth soft sunny swift tiny warm wild windy wise wooden young".split(" ");
-const PHRASES=["Read with focus","Keep it simple","Start right now","Trust the process","Small steps daily","Eyes on centre","Breathe and begin","Learn something new","Finish what matters","Stay calm, think","Practice makes progress","Choose your path","Make it count","Slow is smooth","Plan, then act","Ask good questions","Rest and recover","Keep showing up","See the whole","Read, reflect, repeat","Help someone today","Effort beats talent","Notice the details","Build good habits","Begin with why","Less but better","Stay open minded","Write it down","Think before speaking","Enjoy the climb","Dream, then do","Every page counts","Guard your time","Lead by example","Grow a little","Listen more closely","Keep the promise","Do the work","Celebrate small wins","Calm mind, clear eyes"];
-const SUBJ=["My sister","The teacher","Our neighbour","A small boy","The old man","My friend","The baker","Her cousin","The doctor","A young girl","My uncle","The farmer","Our coach","The driver","His mother","The pilot"];
-const VERB=["reads the paper","waters the plants","walks the dog","bakes fresh bread","paints the fence","fixes the radio","feeds the birds","plays the guitar","drinks green tea","writes a letter","cleans the kitchen","rides a bicycle","sings a song","packs a lunch","visits the market","climbs the hill"];
-const TAIL=["every single morning","after a long lunch","near the quiet river","on sunny Sunday afternoons","with a big smile","before the guests arrive","while the rain falls","at the end of the day","in the small garden","during the school holidays","when the house is quiet","beside the open window"];
-const short=()=>one(SUBJ)+" "+one(VERB)+".";
-const long=()=>one(SUBJ)+" "+one(VERB)+" "+one(TAIL)+".";
-const word=()=>one(NOUNS);const cap=s=>s[0].toUpperCase()+s.slice(1);
+const PHRASES=["Read with focus","Keep it simple","Start right now","Trust the process","Small steps daily","Eyes on centre","Breathe and begin","Learn something new","Finish what matters","Stay calm, think","Practice makes progress","Choose your path","Make it count","Slow is smooth","Plan, then act","Ask good questions","Rest and recover","Keep showing up","See the whole","Read, reflect, repeat","Help someone today","Effort beats talent","Notice the details","Build good habits","Begin with why","Less but better","Stay open minded","Write it down","Think before speaking","Enjoy the climb","Every page counts","Guard your time","Lead by example","Grow a little","Listen more closely","Keep the promise","Do the work","Celebrate small wins"];
+const SUB=[["She","He","Mom","Dad","Grandma","Grandpa","Everyone","Nobody"],["My sister","The teacher","Our neighbour","The baker","My friend","The doctor","Her cousin","The farmer","Our coach","The pilot","His mother","My uncle"],["The old man","A small boy","The young girl","My best friend","The kind nurse"]];
+const VB=[["smiles","swims","cooks","reads","sings","runs","paints","writes","laughs","rests","dances","walks"],["reads books","drinks tea","plays chess","walks home","bakes bread","sings softly","writes letters","feeds birds","grows roses","rides horses","fixes bikes","sells fruit"],["waters the plants","walks the dog","fixes the radio","cleans the kitchen","rides a bicycle","plays the guitar","visits the market","climbs the hill","reads the newspaper","packs a lunch","paints the fence","feeds the ducks"]];
+const TL=[["daily","today","outside","early","again","there"],["every morning","after lunch","on Sundays","at night","before dinner","after work","in summer","after school"],["near the river","with a smile","in the garden","after the rain","during the holidays","by the window","at the park"],["before the guests arrive","while the rain falls","on cold winter mornings","beside the open window","at the end of summer"]];
+function sentence(n){
+  for(let g=0;g<400;g++){
+    const s=1+ri(3),v=1+ri(3);let left=n-s-v;if(left<0)continue;
+    let tails=[];
+    if(left>0){if(left<=4)tails=[left];else{const a=1+ri(Math.min(4,left-1));const b=left-a;if(b<1||b>4)continue;tails=[a,b]}}
+    if(tails.length===2&&tails[0]>=3&&tails[1]>=3)continue;
+    let t=one(SUB[s-1])+" "+one(VB[v-1]);
+    const used=new Set();for(const k of tails){let p,h=0;do{p=one(TL[k-1])}while(used.has(p)&&h++<9);used.add(p);t+=" "+p}
+    return t+".";
+  }
+  return "She reads every morning.";
+}
+const word=()=>one(NOUNS),cap=s=>s[0].toUpperCase()+s.slice(1);
 const own=()=>{const l=S.custom.split("\n").map(s=>s.trim()).filter(Boolean);return l.length>=4?l:null};
 const src=f=>()=>{const o=own();return o?one(o):f()};
-const MODES=[
- {id:"letters",name:"Letter span",tag:"Exercise 1",desc:"Look at the red centre letter. Read the letters that flash on the far left and far right.",side:1,fix:1,ask:["l","r"],gen:()=>({c:one(LET),l:one(LET),r:one(LET)}),flash:300},
- {id:"letter-groups",name:"Letter groups",tag:"Exercise 2",desc:"Look at the middle of the three-letter group. Read the group, then the far left and far right letters.",side:1,ask:["l","c","r"],gen:()=>({c:one(LET)+one(LET)+one(LET),l:one(LET),r:one(LET)}),flash:400},
- {id:"words",name:"Single words",tag:"Exercise 3",desc:"Take in each word at a glance, in under a second.",ask:["c"],gen:()=>({c:cap(src(word)())}),flash:500},
- {id:"word-pairs",name:"Word pairs",tag:"Exercise 4",desc:"Read both words together in one glance, without moving your eyes.",ask:["c"],gen:()=>({c:src(()=>cap(one(ADJ))+" "+cap(word()))()}),flash:600},
- {id:"sides",name:"Side words",tag:"Exercise 5",desc:"Look at the centre line. Read the words that flash to its left and right.",side:1,line:1,ask:["l","r"],gen:()=>({l:cap(src(word)()),r:cap(src(word)())}),flash:600},
- {id:"rows",name:"Three-word rows",tag:"Exercises 6 and 7",desc:"Look at the red middle word. Read the words on the left and right as well.",side:1,fix:1,ask:["l","r"],gen:()=>({c:cap(src(word)()),l:cap(src(word)()),r:cap(src(word)())}),flash:700},
- {id:"phrases",name:"Short phrases",tag:"Exercise 8",desc:"Read the whole phrase as one group, not word by word.",ask:["c"],gen:()=>({c:src(()=>one(PHRASES))()}),flash:800},
- {id:"sentences",name:"Short sentences",tag:"Exercise 9",desc:"Look at the middle of the sentence and take it in as one group.",ask:["c"],gen:()=>({c:src(short)()}),flash:1000},
- {id:"long-sentences",name:"Long sentences",tag:"Exercise 10",desc:"Look at the middle and let your side vision pick up the start and end of the sentence.",ask:["c"],gen:()=>({c:src(long)()}),flash:1400}
+const W=()=>cap(src(word)());
+const STEPS=[
+ {id:"letters",n:"1",name:"Letters",desc:"Look at the red letter in the middle. Read the letters that flash on the left and right.",side:1,fix:1,unit:"letter",ask:["l","r"],gen:()=>({c:one(LET),l:one(LET),r:one(LET)}),flash:900},
+ {id:"two-words",n:"2",name:"Two words",desc:"Keep your eyes on the centre line. Read the word on the left and the word on the right.",side:1,line:1,ask:["l","r"],gen:()=>({l:W(),r:W()}),flash:1000},
+ {id:"three-words",n:"3",name:"Three words",desc:"Keep your eyes on the red middle word. Also read the words on the left and right.",side:1,fix:1,ask:["l","r"],gen:()=>({c:W(),l:W(),r:W()}),flash:1000},
+ {id:"four-words",n:"4",name:"Four words",desc:"Keep your eyes on the centre line. Read the two words on each side.",side:1,line:1,unit:"words",ask:["l","r"],gen:()=>({l:W()+" "+W(),r:W()+" "+W()}),flash:1200},
+ ...[3,4,5,6,7,8].map((k,i)=>({id:"sentence-"+k,n:String(5+i),name:"Sentence of "+k,desc:"Look at the middle of the sentence and take in all "+k+" words in one glance.",ask:["c"],gen:()=>({c:src(()=>sentence(k))()}),flash:700+k*150}))
 ];
+const EXTRA=[
+ {id:"letter-groups",n:"Extra",name:"Letter groups",desc:"Look at the middle of the three-letter group. Read the group, then the far left and far right letters.",side:1,unit:"letter",ask:["l","c","r"],gen:()=>({c:one(LET)+one(LET)+one(LET),l:one(LET),r:one(LET)}),flash:400},
+ {id:"single-words",n:"Extra",name:"Single words",desc:"Take in each word at a glance, in under a second.",ask:["c"],gen:()=>({c:W()}),flash:500},
+ {id:"word-pairs",n:"Extra",name:"Word pairs",desc:"Read both words together in one glance, without moving your eyes.",ask:["c"],gen:()=>({c:src(()=>cap(one(ADJ))+" "+cap(word()))()}),flash:600},
+ {id:"phrases",n:"Extra",name:"Short phrases",desc:"Read the whole phrase as one group, not word by word.",ask:["c"],gen:()=>({c:src(()=>one(PHRASES))()}),flash:800}
+];
+const ALL=[...STEPS,...EXTRA];
+const OLD={sides:"two-words",rows:"three-words",words:"single-words",sentences:"sentence-5","long-sentences":"sentence-8"};
 const SIZES={s:"clamp(18px,min(4.5vw,3.2vh),34px)",m:"clamp(22px,min(6vw,4.2vh),46px)",l:"clamp(28px,min(8vw,5.6vh),60px)"};
-const S={mode:"sides",pm:"flash",wpm:250,flash:600,gap:1200,dist:30,size:"m",len:"120",quiz:true,auto:true,custom:"",orient:"any",theme:"auto",fsauto:matchMedia("(pointer:coarse)").matches,countdown:true,hudon:true};
+const DEF={mode:"letters",pm:"flash",wpm:250,flash:900,speeds:{},best:{},days:[],gap:1000,dist:20,size:"m",len:"120",quiz:true,auto:true,custom:"",orient:"any",theme:"auto",fsauto:false,countdown:true,hudon:true,done:{},seen:false};
+const S=JSON.parse(JSON.stringify(DEF));
 const stage=$("stage"),wl=$("wl"),wr=$("wr"),wc=$("wc"),dot=$("dot"),msg=$("msg"),quiz=$("quiz"),toast=$("toast");
 let paused=false,pAt=0,autoFS=false,token=0,running=false,hits=0,total=0,streak=0,miss=0,items=0,words=0,t0=0,lock=null,tt,clock;
-const M=()=>MODES.find(m=>m.id===S.mode)||MODES[4];
+const M=()=>ALL.find(m=>m.id===S.mode)||STEPS[0];
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const save=()=>{try{localStorage.setItem("pvt-settings",JSON.stringify(S))}catch(e){}};
 const count=it=>Object.values(it).reduce((n,s)=>n+(s?s.split(/\s+/).length:0),0);
 const quizOn=()=>S.quiz&&S.pm==="flash";
+const fmt=ms=>ms<1000?(ms/1000).toFixed(2).replace(/0$/,"")+" s":(ms/1000).toFixed(1)+" s";
+function say(t){toast.textContent=t;toast.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("show"),1300)}
 
 function place(){
-  const W=stage.clientWidth,half=W/2,m=M();
+  const Wd=stage.clientWidth,half=Wd/2,m=M();
   wc.style.fontSize="";
-  if(wc.offsetWidth>W-24)wc.style.fontSize=(parseFloat(getComputedStyle(wc).fontSize)*(W-24)/wc.offsetWidth)+"px";
+  if(wc.offsetWidth>Wd-24)wc.style.fontSize=(parseFloat(getComputedStyle(wc).fontSize)*(Wd-24)/wc.offsetWidth)+"px";
   if(!m.side)return;
-  const ww=Math.max(wl.offsetWidth,wr.offsetWidth),cw=wc.textContent?wc.offsetWidth/2:8;
-  const minR=cw+ww/2+16,maxR=Math.max(minR,half-ww/2-8),R=minR+(S.dist/100)*(maxR-minR);
+  for(const e of[wl,wr])e.style.fontSize="";
+  let ww=Math.max(wl.offsetWidth,wr.offsetWidth);const cw=wc.textContent?wc.offsetWidth/2:8;
+  if(cw+ww+16>half-4){const f=(half-4-cw-16)/ww;for(const e of[wl,wr])e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*f)+"px";ww=Math.max(wl.offsetWidth,wr.offsetWidth)}
+  const minR=cw+ww/2+16,maxR=Math.max(minR,half-ww/2-6),R=minR+(S.dist/100)*(maxR-minR);
   wl.style.left=(half-R)+"px";wr.style.left=(half+R)+"px";
 }
-function setItem(it){wl.textContent=it.l||"";wr.textContent=it.r||"";wc.textContent=it.c||"";place();}
-function vis(on){for(const e of[wl,wr,wc])e.classList.toggle("on",on);dot.classList.toggle("off",on&&!!wc.textContent);}
-function pace(){return S.pm==="wpm"?S.wpm+" wpm":S.flash+" ms"}
+function setItem(it){wl.textContent=it.l||"";wr.textContent=it.r||"";wc.textContent=it.c||"";place()}
+function vis(on){for(const e of[wl,wr,wc])e.classList.toggle("on",on);dot.classList.toggle("off",on&&!!wc.textContent)}
+function pace(){return S.pm==="wpm"?S.wpm+" wpm":fmt(S.flash)}
 function elapsed(){return (paused?pAt:performance.now())-t0}
 function gate(){return new Promise(r=>{const t=()=>paused?setTimeout(t,100):r();t()})}
 function wrongWay(){return (S.orient==="landscape"&&innerHeight>innerWidth)||(S.orient==="portrait"&&innerWidth>innerHeight)}
-function checkRot(){const w=running&&wrongWay()&&matchMedia("(pointer:coarse)").matches;$("rot").classList.toggle("show",w);$("rot").innerHTML=S.orient==="landscape"?"Turn your phone sideways for more room.<br>Practice carries on when it's in landscape.":"Turn your phone upright.<br>Practice carries on when it's in portrait.";return w}
+function checkRot(){const w=running&&wrongWay()&&matchMedia("(pointer:coarse)").matches;$("rot").classList.toggle("show",w);$("rot").innerHTML=S.orient==="landscape"?"Turn your phone sideways.<br>Practice carries on when it's in landscape.":"Turn your phone upright.<br>Practice carries on when it's upright.";return w}
 async function enterFS(){
   try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen({navigationUI:"hide"});autoFS=true}}catch(e){}
   if(S.orient!=="any")try{await screen.orientation.lock(S.orient)}catch(e){}
@@ -220,57 +291,66 @@ function setPause(p){
   document.body.classList.toggle("is-paused",p);$("b-pause").textContent=p?"Resume":"Pause";
 }
 function nudge(k){
-  if(k==="d+")setDist(S.dist+5,true);if(k==="d-")setDist(S.dist-5,true);
-  const sl=k==="slow",fa=k==="fast";if(!sl&&!fa)return;
-  if(S.pm==="wpm"){S.wpm=Math.max(60,Math.min(1500,S.wpm+(fa?20:-20)));$("wpm").value=S.wpm}
-  else{S.flash=Math.max(50,Math.min(2000,S.flash+(fa?-25:25)));$("flash").value=S.flash}
-  toast.textContent=(fa?"Faster: ":"Slower: ")+pace();toast.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("show"),1200);
-  render();
+  if(k==="d+")return setDist(S.dist+5,true);if(k==="d-")return setDist(S.dist-5,true);
+  const fa=k==="fast";
+  if(S.pm==="wpm")S.wpm=Math.max(60,Math.min(1500,S.wpm+(fa?20:-20)));
+  else{S.flash=Math.max(50,Math.min(2500,S.flash+(fa?-50:50)));S.speeds[S.mode]=S.flash}
+  say((fa?"Faster: ":"Slower: ")+pace());render();
 }
 function hud(){
   $("hd").textContent=S.dist+"%";$("hp").textContent=pace();$("hs").textContent=hits+" / "+total;
   $("hdw").classList.toggle("hide",!M().side);$("hsw").classList.toggle("hide",!quizOn());
   const s=running?Math.floor(elapsed()/1000):0;$("ht").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 }
+const chip=x=>`<button type="button" data-id="${x.id}" aria-pressed="${x.id===S.mode}"><small>${x.n==="Extra"?"Extra":"Step "+x.n}${S.done[x.id]?" ✓":""}</small>${x.name}</button>`;
 function render(){
   const m=M();
-  $("ex").innerHTML=MODES.map(x=>`<button type="button" data-id="${x.id}" aria-pressed="${x.id===m.id}">${x.name}<small>${x.tag}</small></button>`).join("");
+  $("ex").innerHTML=STEPS.map(chip).join("")+EXTRA.map(chip).join("");
+  const idx=ALL.indexOf(m);
+  $("cur-n").textContent=(m.n==="Extra"?"Extra practice":"Step "+m.n+" of "+STEPS.length)+(S.done[m.id]?" · done ✓":"")+(S.best[m.id]!=null?" · best "+S.best[m.id]+"%":"");
+  $("cur-name").textContent=m.name;$("prev").disabled=idx<=0;$("next").disabled=idx>=ALL.length-1;
+  const st=streakDays();$("streak").classList.toggle("hide",st<1);$("streak").textContent=st>1?"You've practised "+st+" days in a row. Keep it going!":"You practised today. Come back tomorrow to start a streak.";
   $("desc").textContent=m.desc;
   $("pm-flash").setAttribute("aria-pressed",S.pm==="flash");$("pm-wpm").setAttribute("aria-pressed",S.pm==="wpm");
-  $("l-wpm").classList.toggle("hide",S.pm!=="wpm");
-  for(const k of["l-flash","l-gap","l-quiz"])$(k).classList.toggle("hide",S.pm!=="flash");
-  for(const k of["l-dist","l-auto"])$(k).classList.toggle("hide",!m.side);
-  $("vwpm").textContent=S.wpm+" words/min";$("vflash").textContent=S.flash+" ms";$("vgap").textContent=(S.gap/1000).toFixed(1)+" s";$("vdist").textContent=S.dist+"%";
+  const sp=$("speed");
+  if(S.pm==="wpm"){$("speed-t").textContent="Reading speed";sp.min=60;sp.max=1500;sp.step=20;sp.value=S.wpm;$("vspeed").textContent=S.wpm+" words/min"}
+  else{$("speed-t").textContent="How long words stay";sp.min=50;sp.max=2500;sp.step=25;sp.value=S.flash;$("vspeed").textContent=fmt(S.flash)+(S.flash<=300?" (fast)":S.flash>=1200?" (easy)":"")}
+  $("dist").value=S.dist;$("vdist").textContent=S.dist+"%";
+  for(const k of["l-gap","l-quiz"])$(k).classList.toggle("hide",S.pm!=="flash");
+  $("l-dist").classList.toggle("hide",!m.side);
+  $("vgap").textContent=(S.gap/1000).toFixed(1)+" s";
   const per=count(m.gen());
   $("pnote").textContent=S.pm==="wpm"
-    ?"Items follow one after another with no pause. An item of "+per+" word"+(per>1?"s":"")+" stays up for "+Math.round(per*60000/S.wpm)+" ms at this speed. Questions are off in this mode."
-    :"About "+Math.round(per*60000/(S.flash+S.gap+(quizOn()?2500:0)))+" words per minute at these settings."+(quizOn()&&m.side&&S.auto?" 3 perfect answers in a row move the words 5% further out; 2 misses bring them 5% closer.":"")+(!quizOn()&&m.side&&S.auto?" Words move 5% further out every 10 flashes.":"");
+    ?"Items follow each other without a pause, at your chosen words per minute. Questions are off in this mode."
+    :"Each item shows for the flash time, then pauses. At these settings that's about "+Math.round(per*60000/(S.flash+S.gap+(quizOn()?2500:0)))+" words per minute.";
   stage.style.setProperty("--fs",SIZES[S.size]||SIZES.m);
   stage.classList.toggle("lined",!!m.line);
   stage.classList.remove("th-light","th-dark","th-black");if(S.theme!=="auto")stage.classList.add("th-"+S.theme);
   stage.classList.toggle("nohud",!S.hudon);
+  wc.classList.toggle("fix",!!m.fix);
   for(const k of["b-closer","b-further"])$(k).classList.toggle("hide",!m.side);
   $("fs2").textContent=document.fullscreenElement?"Exit full screen":"Full screen";
-  wc.classList.toggle("fix",!!m.fix);
   if(!running){
     setItem(m.gen());for(const e of[wl,wr,wc])e.classList.add("ghost");
     dot.classList.toggle("off",!!wc.textContent);
-    if(!total)msg.textContent=m.side?"Keep your eyes on the centre. The faint text shows where items will flash.":"Keep your eyes on the red dot. Items flash right over it.";
+    msg.textContent=m.side?"Eyes on the centre. The faint text shows where words will flash.":"Eyes on the centre. Words flash right here.";
   }
   hud();save();
 }
 function setDist(d,announce){
   const n=Math.max(0,Math.min(100,d));if(n===S.dist)return;
-  const up=n>S.dist;S.dist=n;$("dist").value=n;
-  if(announce){toast.textContent=(up?"Further out: ":"A bit closer: ")+n+"%";toast.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("show"),1400);}
+  const up=n>S.dist;S.dist=n;
+  if(announce)say(up?"Well done! Words move further out ("+n+"%)":"Missed a few. Moving words closer ("+n+"%)");
   render();
 }
 function setMode(id,push){
-  const m=MODES.find(x=>x.id===id);if(!m)return;
+  id=OLD[id]||id;const m=ALL.find(x=>x.id===id);if(!m)return;
   if(running)stop();
-  if(S.mode!==id){S.mode=id;S.flash=m.flash;$("flash").value=S.flash;total=0;}
+  closeDone();
+  if(S.mode!==id){S.mode=id;S.flash=S.speeds[id]||m.flash}
   if(push)try{history.replaceState(null,"","#"+id)}catch(e){}
   render();
+  const b=document.querySelector(`#ex [data-id="${id}"]`);if(b){const ex=$("ex");if(ex.scrollWidth>ex.clientWidth)ex.scrollTo({left:b.offsetLeft-ex.offsetLeft-16,behavior:"smooth"})}
 }
 function options(m,key,ans){
   const set=new Set([ans]);let g=0;
@@ -279,14 +359,15 @@ function options(m,key,ans){
 }
 function ask(m,it){
   return new Promise(res=>{
-    const keys=m.ask,names={l:"Left",r:"Right",c:m.side?"Middle":"What did you read?"},picked={};let done=0;
+    const keys=m.ask,u=m.unit||"word",picked={};let done=0;
+    const names={l:"Which "+u+" was on the LEFT?",r:"Which "+u+" was on the RIGHT?",c:m.side?"Which group was in the MIDDLE?":(m.id.startsWith("sentence")?"Which sentence did you see?":"What did you see?")};
     quiz.style.gridTemplateColumns=`repeat(${keys.length},minmax(0,1fr))`;
     quiz.innerHTML="";
     for(const k of keys){
       const col=document.createElement("div"),h=document.createElement("h2"),box=document.createElement("div");
       h.textContent=names[k];box.className="opts";
       const ops=options(m,k,it[k]);
-      box.style.gridTemplateColumns=keys.length===1&&ops[0].length<14?"minmax(0,1fr) minmax(0,1fr)":"minmax(0,1fr)";
+      box.style.gridTemplateColumns=keys.length===1&&ops[0].length<14?"minmax(0,1fr) minmax(0,1fr)":"minmax(0,1fr)";if(ops.every(o=>o.length<16))box.classList.add("short");
       for(const o of ops){
         const b=document.createElement("button");b.type="button";b.textContent=o;
         b.addEventListener("click",()=>{
@@ -295,20 +376,23 @@ function ask(m,it){
           if(keys.every(x=>x in picked)){
             done=1;
             quiz.querySelectorAll(".opts").forEach((bx,i)=>bx.querySelectorAll("button").forEach(x=>{if(x.textContent===it[keys[i]])x.classList.add("good");else if(x.classList.contains("sel"))x.classList.add("wrong")}));
-            setTimeout(()=>{quiz.classList.remove("open");res(keys.map(x=>picked[x]===it[x]))},800);
+            setTimeout(()=>{quiz.classList.remove("open");document.body.classList.remove("quizzing");res(keys.map(x=>picked[x]===it[x]))},800);
           }
         });
         box.appendChild(b);
       }
       col.append(h,box);quiz.appendChild(col);
     }
-    quiz.classList.add("open");
-    ask.cancel=()=>{quiz.classList.remove("open");res(null)};
+    if(keys.length>1){const hint=document.createElement("p");hint.className="qhint";hint.textContent="Tap one answer in each column";quiz.prepend(hint)}
+    if(S.pm==="flash"){const sl=document.createElement("button");sl.type="button";sl.className="qslow";sl.textContent=S.flash>=2500?"Already at the slowest speed":"Too fast? Show words longer";sl.addEventListener("click",()=>{nudge("slow");nudge("slow");sl.textContent="Slower: "+pace()});quiz.appendChild(sl)}
+    quiz.classList.add("open");document.body.classList.add("quizzing");
+    ask.cancel=()=>{quiz.classList.remove("open");document.body.classList.remove("quizzing");res(null)};
   });
 }
 async function start(){
   if(running)return;
-  const my=++token,m=M();running=true;hits=total=streak=miss=items=words=0;
+  closeDone();
+  const my=++token,m=M();running=true;hits=total=streak=miss=items=words=0;start.d0=S.dist;
   document.body.classList.add("running");
   for(const e of[wl,wr,wc])e.classList.remove("ghost","on");
   dot.classList.remove("off");
@@ -326,7 +410,7 @@ async function start(){
   while(my===token){
     await gate();while(checkRot()&&my===token)await sleep(200);if(my!==token)break;
     const it=m.gen();
-    if(S.pm==="flash"){await sleep(quizOn()?600:S.gap*(.8+Math.random()*.4));if(my!==token)break;}
+    if(S.pm==="flash"){await sleep(quizOn()?600:S.gap*(.8+Math.random()*.4));if(my!==token)break;await gate();}
     setItem(it);vis(true);
     const n=count(it);
     await sleep(S.pm==="wpm"?n*60000/S.wpm:S.flash);
@@ -336,70 +420,111 @@ async function start(){
     if(quizOn()){
       const r=await ask(m,it);if(!r||my!==token)break;
       const ok=r.filter(Boolean).length;hits+=ok;total+=r.length;
-      if(ok===r.length){streak++;miss=0;if(m.side&&S.auto&&streak>=3){streak=0;setDist(S.dist+5,true)}}
+      if(ok===r.length){streak++;miss=0;if(m.side&&S.auto&&streak>=4){streak=0;setDist(S.dist+5,true)}}
       else{streak=0;miss++;if(m.side&&S.auto&&miss>=2){miss=0;setDist(S.dist-5,true)}}
       hud();
       const L=+S.len;if(L&&elapsed()>=L*1000){stop(true);break}
     }else if(m.side&&S.auto&&items%10===0)setDist(S.dist+5,true);
   }
 }
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function streakDays(){
+  const set=new Set(S.days||[]);let n=0;const d=new Date();
+  if(!set.has(today())){d.setDate(d.getDate()-1)}
+  for(;;){const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(set.has(k)){n++;d.setDate(d.getDate()-1)}else break}
+  return n;
+}
+function nextOf(m){const i=STEPS.indexOf(m);return i>=0&&i<STEPS.length-1?STEPS[i+1]:null}
 function stop(fin){
-  const secs=elapsed()/1000;paused=false;document.body.classList.remove("is-paused");$("rot").classList.remove("show");$("count").classList.remove("show");
+  const secs=elapsed()/1000,m=M();paused=false;document.body.classList.remove("is-paused");$("rot").classList.remove("show");$("count").classList.remove("show");
   if(autoFS&&document.fullscreenElement){try{screen.orientation.unlock?.()}catch(e){}document.exitFullscreen().catch(()=>{})}autoFS=false;
   token++;running=false;clearInterval(clock);ask.cancel?.();ask.cancel=null;
   document.body.classList.remove("running");vis(false);
-  if(items){
-    msg.textContent=(fin?"Session done. ":"Stopped. ")+items+(items===1?" item, ":" items, ")+words+(words===1?" word in ":" words in ")+Math.floor(secs/60)+":"+String(Math.round(secs%60)).padStart(2,"0")+(total?". You read "+hits+" of "+total+" correctly ("+Math.round(hits/total*100)+"%).":".");
-  }
   try{lock?.release()}catch(e){}lock=null;
+  if(items||total){
+    const pct=total?Math.round(hits/total*100):null;
+    const passed=pct===null?!!fin:(pct>=80&&total>=8);
+    if(passed)S.done[m.id]=1;
+    if(pct!==null&&total>=4){const was=S.best[m.id];if(was==null||pct>was)S.best[m.id]=pct;start.newBest=was!=null&&pct>was}else start.newBest=false;
+    if(!S.days.includes(today())){S.days.push(today());S.days=S.days.slice(-60)}
+    const nx=nextOf(m),mm=Math.floor(secs/60),ss=String(Math.round(secs%60)).padStart(2,"0");
+    let h,t;
+    if(pct===null){h=fin?"Session complete":"Stopped early";t=fin?"You read "+words+" words in "+mm+":"+ss+".":"No answers yet. Press Practise again whenever you're ready."}
+    else{
+      h=pct>=80?"Great reading!":pct>=50?"Good effort":"Keep practising";
+      t="You got "+hits+" of "+total+" right ("+pct+"%)"+(start.newBest?", a new best":"")+". Time "+mm+":"+ss+".";
+      if(m.side&&S.dist!==start.d0)t+=" Distance "+start.d0+"% → "+S.dist+"%.";
+      if(passed)t+=" Step done ✓";
+      else if(pct<50)t+=" Try showing words longer, or move them closer.";
+      else if(total<8)t+=" Answer at least 8 to complete the step.";
+    }
+    const st=streakDays();if(st>1)t+=" "+st+"-day streak!";
+    $("done-h").textContent=h;$("done-p").textContent=t;
+    const nb=$("d-next");
+    if(nx&&passed){nb.textContent="Next step: "+nx.name;nb.dataset.id=nx.id;nb.classList.remove("hide")}else nb.classList.add("hide");
+    $("done").classList.add("show");
+  }
   render();
 }
+function closeDone(){$("done").classList.remove("show")}
 function bind(){
   $("ex").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setMode(b.dataset.id,true)});
   $("pm-flash").addEventListener("click",()=>{S.pm="flash";render()});
   $("pm-wpm").addEventListener("click",()=>{S.pm="wpm";render()});
-  for(const k of["wpm","flash","gap","dist"])$(k).addEventListener("input",e=>{S[k]=+e.target.value;render()});
-  for(const k of["size","len"])$(k).addEventListener("change",e=>{S[k]=e.target.value;render()});
-  $("quiz-on").addEventListener("change",e=>{S.quiz=e.target.checked;render()});
-  $("auto").addEventListener("change",e=>{S.auto=e.target.checked;render()});
+  $("speed").addEventListener("input",e=>{if(S.pm==="wpm")S.wpm=+e.target.value;else{S.flash=+e.target.value;S.speeds[S.mode]=S.flash}render()});
+  $("prev").addEventListener("click",()=>{const i=ALL.findIndex(m=>m.id===S.mode);if(i>0)setMode(ALL[i-1].id,true)});
+  $("next").addEventListener("click",()=>{const i=ALL.findIndex(m=>m.id===S.mode);if(i<ALL.length-1)setMode(ALL[i+1].id,true)});
+  for(const k of["gap","dist"])$(k).addEventListener("input",e=>{S[k]=+e.target.value;render()});
+  for(const k of["size","len","orient","theme"])$(k).addEventListener("change",e=>{S[k]=e.target.value;render()});
+  for(const [id,k] of[["quiz-on","quiz"],["auto","auto"],["fsauto","fsauto"],["countdown","countdown"],["hudon","hudon"]])$(id).addEventListener("change",e=>{S[k]=e.target.checked;render()});
   $("custom").addEventListener("input",e=>{S.custom=e.target.value;save()});
   $("custom").addEventListener("change",()=>render());
   $("go").addEventListener("click",start);
   $("stop").addEventListener("click",()=>stop());
+  $("d-again").addEventListener("click",start);
+  $("d-next").addEventListener("click",e=>{setMode(e.target.dataset.id,true);start()});
+  $("d-close").addEventListener("click",()=>{closeDone();$("set").scrollTop=0});
+  $("help").addEventListener("click",()=>$("howto").classList.add("show"));
+  $("how-ok").addEventListener("click",()=>{$("howto").classList.remove("show");S.seen=true;save()});
+  $("reset").addEventListener("click",()=>{const c=$("reset");if(c.dataset.arm){Object.assign(S,JSON.parse(JSON.stringify(DEF)),{seen:true});fillInputs();render();c.textContent="Reset settings and progress";delete c.dataset.arm;say("Settings reset")}else{c.dataset.arm=1;c.textContent="Tap again to reset everything"}});
+  $("fs").addEventListener("click",async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch(e){$("fs").textContent="Not available"}});
   $("fs2").addEventListener("click",async()=>{try{document.fullscreenElement?await document.exitFullscreen():await enterFS()}catch(e){}render()});
   $("b-pause").addEventListener("click",()=>setPause(!paused));
   $("b-closer").addEventListener("click",()=>nudge("d-"));$("b-further").addEventListener("click",()=>nudge("d+"));
   $("b-slower").addEventListener("click",()=>nudge("slow"));$("b-faster").addEventListener("click",()=>nudge("fast"));
-  for(const k of["orient","theme"])$(k).addEventListener("change",e=>{S[k]=e.target.value;render()});
-  for(const k of["fsauto","countdown","hudon"])$(k).addEventListener("change",e=>{S[k]=e.target.checked;render()});
   addEventListener("resize",()=>{if(running)checkRot()});
   document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)autoFS=false;render()});
   document.addEventListener("visibilitychange",()=>{if(document.hidden&&running)setPause(true)});
-  $("fs").addEventListener("click",async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch(e){$("fs").textContent="Not available"}});
   addEventListener("keydown",e=>{
-    if(e.target.matches("input,select,textarea")&&e.key!==" ")return;
     if(e.target.matches("textarea"))return;
+    if(e.target.matches("input,select")&&e.key!==" ")return;
     if(e.key===" "){e.preventDefault();running?stop():start()}
     else if((e.key==="p"||e.key==="P")&&running)setPause(!paused);
-    else if(e.key==="Escape"&&running)stop();
+    else if(e.key==="Escape"){if(running)stop();closeDone();$("howto").classList.remove("show")}
+    else if(e.key==="+"||e.key==="="){e.preventDefault();nudge("fast")}
+    else if(e.key==="-"||e.key==="_"){e.preventDefault();nudge("slow")}
     else if(e.key==="ArrowRight"||e.key==="ArrowUp"){e.preventDefault();setDist(S.dist+5)}
     else if(e.key==="ArrowLeft"||e.key==="ArrowDown"){e.preventDefault();setDist(S.dist-5)}
   });
   addEventListener("hashchange",()=>setMode(location.hash.slice(1)));
   const ro=new ResizeObserver(place);ro.observe(stage);
 }
+function fillInputs(){
+  for(const k of["gap","size","len","orient","theme"])$(k).value=S[k];
+  $("quiz-on").checked=S.quiz;$("auto").checked=S.auto;$("fsauto").checked=S.fsauto;$("countdown").checked=S.countdown;$("hudon").checked=S.hudon;$("custom").value=S.custom;
+}
 function boot(d){
-  try{Object.assign(S,JSON.parse(localStorage.getItem("pvt-settings")||"{}"))}catch(e){}
-  if(d&&typeof d==="object")Object.assign(S,d);
-  if(!MODES.some(m=>m.id===S.mode))S.mode="sides";
-  const h=location.hash.slice(1);if(MODES.some(m=>m.id===h))S.mode=h;
-  for(const k of["wpm","flash","gap","dist","size","len"])$(k).value=S[k];
-  for(const k of["orient","theme"])$(k).value=S[k];for(const k of["fsauto","countdown","hudon"])$(k).checked=S[k];$("quiz-on").checked=S.quiz;$("auto").checked=S.auto;$("custom").value=S.custom;
-  bind();render();
-  {const b=document.querySelector("#ex [aria-pressed=true]");if(b)$("ex").scrollLeft=b.offsetLeft-16;}
+  let saved={};try{saved=JSON.parse(localStorage.getItem("pvt-settings")||"{}")}catch(e){}
+  Object.assign(S,saved);if(d&&typeof d==="object")Object.assign(S,d);
+  if(!S.done||typeof S.done!=="object")S.done={};
+  S.mode=OLD[S.mode]||S.mode;if(!ALL.some(m=>m.id===S.mode))S.mode="letters";
+  const h=OLD[location.hash.slice(1)]||location.hash.slice(1);if(ALL.some(m=>m.id===h))S.mode=h;
+  fillInputs();bind();render();
+  if(!S.seen)$("howto").classList.add("show");
+  const b=document.querySelector("#ex [aria-pressed=true]");if(b)$("ex").scrollLeft=b.offsetLeft-$("ex").offsetLeft-16;
   document.fonts?.ready.then(place);
 }
-window.claude?.hot?.snapshot?.(()=>({...S}));
+window.claude?.hot?.snapshot?.(()=>JSON.parse(JSON.stringify(S)));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
