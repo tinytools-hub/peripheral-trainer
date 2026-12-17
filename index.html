@@ -518,7 +518,7 @@ function boot(d){
   Object.assign(S,saved);if(d&&typeof d==="object")Object.assign(S,d);
   if(!S.done||typeof S.done!=="object")S.done={};
   S.mode=OLD[S.mode]||S.mode;if(!ALL.some(m=>m.id===S.mode))S.mode="letters";
-  const h=OLD[location.hash.slice(1)]||location.hash.slice(1);if(ALL.some(m=>m.id===h))S.mode=h;
+  const h=OLD[location.hash.slice(1)]||location.hash.slice(1);if(ALL.some(m=>m.id===h))S.mode=h;S.flash=S.speeds[S.mode]||(ALL.find(m=>m.id===S.mode)||STEPS[0]).flash;
   fillInputs();bind();render();
   if(!S.seen)$("howto").classList.add("show");
   const b=document.querySelector("#ex [aria-pressed=true]");if(b)$("ex").scrollLeft=b.offsetLeft-$("ex").offsetLeft-16;
